@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+    --color-brand-silver: #E8E8ED;
+    --color-brand-cyan: #00D4FF;
+    --color-brand-white: #F7F6F3;
+    --color-brand-void: #0E0E11;
+    --color-brand-void-light: #1A1A1E;
+
+    --font-sans: 'Satoshi', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-void);
+    color: var(--color-brand-silver);
+    overflow-x: hidden;
+}
+
+/* Antigravity Tech Bracket Motif */
+.tech-bracket {
+    position: relative;
+}
+
+.tech-bracket::before,
+.tech-bracket::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+}
+
+.tech-bracket::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--color-brand-cyan);
+    border-left: 1px solid var(--color-brand-cyan);
+}
+
+.tech-bracket::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid var(--color-brand-cyan);
+    border-right: 1px solid var(--color-brand-cyan);
+}
