@@ -3,9 +3,14 @@ import { useRef, useMemo } from 'react';
 
 function usePregnancyAge(startDate) {
     return useMemo(() => {
-        const start = new Date(startDate);
+        // Parse the YYYY-MM-DD string into a local UTC midnight to avoid Timezone/DST offsets
+        const [year, month, day] = startDate.split('-').map(Number);
+        const startUTC = Date.UTC(year, month - 1, day);
+        
         const now = new Date();
-        const totalDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        const nowUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        
+        const totalDays = Math.floor((nowUTC - startUTC) / (1000 * 60 * 60 * 24));
         const weeks = Math.floor(totalDays / 7);
         const days = totalDays % 7;
         return { weeks, days, totalDays };
@@ -14,7 +19,7 @@ function usePregnancyAge(startDate) {
 
 export default function Story() {
     const containerRef = useRef(null);
-    const { weeks, days } = usePregnancyAge('2025-01-08');
+    const { weeks, days } = usePregnancyAge('2026-01-08'); // Assuming 2026 due to Oct 2026 due date
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -25,7 +30,7 @@ export default function Story() {
     const opacity1 = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
 
     const ageLabel = days === 0
-        ? `${weeks} semanas`
+        ? `${weeks} semana${weeks !== 1 ? 's' : ''}`
         : `${weeks} sem. ${days} día${days !== 1 ? 's' : ''}`;
 
     return (

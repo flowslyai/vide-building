@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+.next/
+.DS_Store
+*.log
+
+# Scratch Python generators (one-off design iterations)
+animate_timeline.py
+apply_polish.py
+fix_cards.py
+fix_dark_mode_and_animation.py
+fix_spacings_cards.py
+master_micro_ui.py
+reset_and_rebuild.py
+switch_to_dark_mode.py
+sync_to_template.py
+design-profile.md
+
+# Scratch project snapshots
+puzzles-alien/
+puzzles-sync/
+
+# Agent skill symlinks (recreated by agentic-os setup.sh)
+.agent/skills/
+.claude/skills/
